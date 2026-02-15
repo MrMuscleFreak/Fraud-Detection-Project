@@ -28,10 +28,10 @@ The dataset consists of transactions made by European cardholders over two days 
 
 The dataset exhibits severe class imbalance with a ratio of approximately 577:1 (legitimate to fraudulent transactions).
 
-| Class | Count | Percentage |
-|-------|-------|------------|
-| Legitimate (0) | 284,315 | 99.83% |
-| Fraudulent (1) | 492 | 0.17% |
+| Class          | Count   | Percentage |
+| -------------- | ------- | ---------- |
+| Legitimate (0) | 284,315 | 99.83%     |
+| Fraudulent (1) | 492     | 0.17%      |
 
 ![Class Distribution](reports/figures/class_distribution_full_dataset.png)
 
@@ -49,19 +49,19 @@ When dealing with imbalanced datasets, accuracy becomes a misleading metric. A c
 
 We implemented a baseline classifier that always predicts "not fraud" to demonstrate this phenomenon.
 
-| Metric | Value |
-|--------|-------|
-| Accuracy | 99.83% |
-| Precision | 0.00% |
-| Recall | 0.00% |
-| F1-Score | 0.00% |
+| Metric    | Value  |
+| --------- | ------ |
+| Accuracy  | 99.83% |
+| Precision | 0.00%  |
+| Recall    | 0.00%  |
+| F1-Score  | 0.00%  |
 
 The confusion matrix shows that while all legitimate transactions are correctly classified, every single fraud goes undetected:
 
-| | Predicted: Not Fraud | Predicted: Fraud |
-|---|:---:|:---:|
-| **Actual: Not Fraud** | 56,864 | 0 |
-| **Actual: Fraud** | 98 | 0 |
+|                       | Predicted: Not Fraud | Predicted: Fraud |
+| --------------------- | :------------------: | :--------------: |
+| **Actual: Not Fraud** |        56,864        |        0         |
+| **Actual: Fraud**     |          98          |        0         |
 
 ### 3.3 Cost Analysis
 
@@ -76,12 +76,12 @@ The majority class baseline incurs a cost of **$9,800** on the test set alone by
 
 For fraud detection, we recommend focusing on:
 
-| Metric | Description |
-|--------|-------------|
-| **Recall** | Proportion of actual frauds detected |
+| Metric        | Description                                      |
+| ------------- | ------------------------------------------------ |
+| **Recall**    | Proportion of actual frauds detected             |
 | **Precision** | Proportion of fraud predictions that are correct |
-| **F1-Score** | Harmonic mean of precision and recall |
-| **AUPRC** | Area Under Precision-Recall Curve |
+| **F1-Score**  | Harmonic mean of precision and recall            |
+| **AUPRC**     | Area Under Precision-Recall Curve                |
 
 ---
 
@@ -105,23 +105,23 @@ Random guessing based on the learned class distribution produces worse results t
 
 This domain-based heuristic assumes fraudsters make unusually large transactions. We tested multiple threshold values:
 
-| Percentile | Threshold | Recall | Precision | F1 |
-|------------|-----------|--------|-----------|-----|
-| 99th | $1,012 | 1.02% | 0.17% | 0.003 |
-| 95th | $363 | 8.16% | 0.27% | 0.005 |
-| 90th | $204 | 16.33% | 0.29% | 0.006 |
+| Percentile | Threshold | Recall | Precision | F1    |
+| ---------- | --------- | ------ | --------- | ----- |
+| 99th       | $1,012    | 1.02%  | 0.17%     | 0.003 |
+| 95th       | $363      | 8.16%  | 0.27%     | 0.005 |
+| 90th       | $204      | 16.33% | 0.29%     | 0.006 |
 
-![Amount Threshold Confusion Matrix](reports/figures/confusion_matrix_amount_threshold_(95th_pct).png)
+![Amount Threshold Confusion Matrix](<reports/figures/confusion_matrix_amount_threshold_(95th_pct).png>)
 
 ### 4.4 Baseline Comparison
 
 ![Baseline Comparison](reports/figures/baseline_comparison.png)
 
-| Model | Accuracy | Recall | Total Cost |
-|-------|----------|--------|------------|
-| Majority Class | 99.83% | 0.00% | $9,800 |
-| Random Guess | 99.66% | 0.00% | $10,740 |
-| Amount Threshold (95th) | 94.70% | 8.16% | $38,310 |
+| Model                   | Accuracy | Recall | Total Cost |
+| ----------------------- | -------- | ------ | ---------- |
+| Majority Class          | 99.83%   | 0.00%  | $9,800     |
+| Random Guess            | 99.66%   | 0.00%  | $10,740    |
+| Amount Threshold (95th) | 94.70%   | 8.16%  | $38,310    |
 
 The amount threshold heuristic has the highest cost due to excessive false alarms, but it's the only baseline that detects any frauds at all.
 
@@ -133,32 +133,32 @@ The amount threshold heuristic has the highest cost due to excessive false alarm
 
 We implemented four approaches to address class imbalance:
 
-| Strategy | Description | Training Samples |
-|----------|-------------|------------------|
-| No Resampling | Original imbalanced data | 227,845 |
-| Random Undersampling | Remove majority samples | 788 |
-| Random Oversampling | Duplicate minority samples | 454,902 |
-| SMOTE | Synthetic minority oversampling | 454,902 |
+| Strategy             | Description                     | Training Samples |
+| -------------------- | ------------------------------- | ---------------- |
+| No Resampling        | Original imbalanced data        | 227,845          |
+| Random Undersampling | Remove majority samples         | 788              |
+| Random Oversampling  | Duplicate minority samples      | 454,902          |
+| SMOTE                | Synthetic minority oversampling | 454,902          |
 
 ### 5.2 Logistic Regression Results
 
-| Strategy | Accuracy | Precision | Recall | F1 Score |
-|----------|----------|-----------|--------|----------|
-| No Resampling | 99.92% | 0.81 | 0.69 | 0.75 |
-| Undersampling | 95.37% | 0.03 | 0.92 | 0.06 |
-| Oversampling | 96.94% | 0.05 | 0.91 | 0.09 |
-| SMOTE | 98.91% | 0.13 | 0.90 | 0.22 |
+| Strategy      | Accuracy | Precision | Recall | F1 Score |
+| ------------- | -------- | --------- | ------ | -------- |
+| No Resampling | 99.92%   | 0.81      | 0.69   | 0.75     |
+| Undersampling | 95.37%   | 0.03      | 0.92   | 0.06     |
+| Oversampling  | 96.94%   | 0.05      | 0.91   | 0.09     |
+| SMOTE         | 98.91%   | 0.13      | 0.90   | 0.22     |
 
 ![Logistic Regression Resampling Comparison](reports/figures/resampling_comparison_lr.png)
 
 ### 5.3 Decision Tree Results
 
-| Strategy | Accuracy | Precision | Recall | F1 Score |
-|----------|----------|-----------|--------|----------|
-| No Resampling | 99.86% | 0.89 | 0.74 | 0.81 |
-| Undersampling | 92.29% | 0.02 | 0.91 | 0.04 |
-| Oversampling | 98.97% | 0.13 | 0.79 | 0.22 |
-| SMOTE | 98.99% | 0.13 | 0.87 | 0.23 |
+| Strategy      | Accuracy | Precision | Recall | F1 Score |
+| ------------- | -------- | --------- | ------ | -------- |
+| No Resampling | 99.86%   | 0.89      | 0.74   | 0.81     |
+| Undersampling | 92.29%   | 0.02      | 0.91   | 0.04     |
+| Oversampling  | 98.97%   | 0.13      | 0.79   | 0.22     |
+| SMOTE         | 98.99%   | 0.13      | 0.87   | 0.23     |
 
 ![Decision Tree Resampling Comparison](reports/figures/resampling_comparison_dt.png)
 
@@ -190,31 +190,31 @@ SMOTE provides the best balance between recall improvement and precision preserv
 
 ### 6.1 Model Configuration
 
-| Parameter | Value |
-|-----------|-------|
-| n_estimators | 100 |
-| max_depth | 10 |
-| min_samples_split | 5 |
-| min_samples_leaf | 2 |
-| random_state | 42 |
+| Parameter         | Value |
+| ----------------- | ----- |
+| n_estimators      | 100   |
+| max_depth         | 10    |
+| min_samples_split | 5     |
+| min_samples_leaf  | 2     |
+| random_state      | 42    |
 
 ### 6.2 Training Configurations
 
-| Model | Training Samples | Class Ratio |
-|-------|------------------|-------------|
-| RF Unbalanced | 227,845 | 577:1 |
-| RF SMOTE | 454,902 | 1:1 |
+| Model         | Training Samples | Class Ratio |
+| ------------- | ---------------- | ----------- |
+| RF Unbalanced | 227,845          | 577:1       |
+| RF SMOTE      | 454,902          | 1:1         |
 
 ### 6.3 Performance Metrics
 
-| Metric | RF Unbalanced | RF SMOTE |
-|--------|---------------|----------|
-| Accuracy | ~99.9% | ~99.9% |
-| Precision | 0.92 | 0.06 |
-| Recall | 0.76 | 0.92 |
-| F1 Score | 0.83 | 0.11 |
-| AUPRC | 0.80 | 0.78 |
-| ROC AUC | 0.97 | 0.97 |
+| Metric    | RF Unbalanced | RF SMOTE |
+| --------- | ------------- | -------- |
+| Accuracy  | ~99.9%        | ~99.9%   |
+| Precision | 0.92          | 0.06     |
+| Recall    | 0.76          | 0.92     |
+| F1 Score  | 0.83          | 0.11     |
+| AUPRC     | 0.80          | 0.78     |
+| ROC AUC   | 0.97          | 0.97     |
 
 Both models achieve nearly identical accuracy, demonstrating that the accuracy trap persists even with sophisticated algorithms. The key difference lies in recall: SMOTE training increases fraud detection from 76% to 92%.
 
@@ -250,19 +250,19 @@ Both models achieve excellent ROC AUC scores (~0.97), indicating strong discrimi
 
 ### 7.1 Cost Assumptions
 
-| Error Type | Cost | Rationale |
-|------------|------|-----------|
-| False Positive | $10 | Customer inconvenience, investigation costs |
+| Error Type     | Cost | Rationale                                    |
+| -------------- | ---- | -------------------------------------------- |
+| False Positive | $10  | Customer inconvenience, investigation costs  |
 | False Negative | $100 | Fraud loss, reimbursement, reputation damage |
 
 ### 7.2 Cost Comparison
 
 ![Cost Analysis](reports/figures/cost_analysis_rf.png)
 
-| Model | FP Cost | FN Cost | Total Cost |
-|-------|---------|---------|------------|
-| RF Unbalanced | ~$140 | ~$2,400 | ~$2,540 |
-| RF SMOTE | ~$15,500 | ~$800 | ~$16,300 |
+| Model         | FP Cost  | FN Cost | Total Cost |
+| ------------- | -------- | ------- | ---------- |
+| RF Unbalanced | ~$140    | ~$2,400 | ~$2,540    |
+| RF SMOTE      | ~$15,500 | ~$800   | ~$16,300   |
 
 ### 7.3 Cost Sensitivity Analysis
 
@@ -271,10 +271,10 @@ Both models achieve excellent ROC AUC scores (~0.97), indicating strong discrimi
 The optimal model depends on the actual cost ratio between missed frauds and false alarms:
 
 | Cost Ratio (FN:FP) | Recommended Model |
-|--------------------|-------------------|
-| 1:1 - 5:1 | RF Unbalanced |
-| 10:1 - 20:1 | Either |
-| 50:1+ | RF SMOTE |
+| ------------------ | ----------------- |
+| 1:1 - 5:1          | RF Unbalanced     |
+| 10:1 - 20:1        | Either            |
+| 50:1+              | RF SMOTE          |
 
 In real-world scenarios where fraud losses significantly exceed false alarm costs, RF SMOTE becomes the cost-optimal choice.
 
@@ -287,12 +287,12 @@ In real-world scenarios where fraud losses significantly exceed false alarm cost
 ![Feature Importance](reports/figures/feature_importance_rf.png)
 
 | Rank | Feature | Importance Level |
-|------|---------|------------------|
-| 1 | V14 | High |
-| 2 | V17 | High |
-| 3 | V12 | Medium |
-| 4 | V10 | Medium |
-| 5 | V16 | Medium |
+| ---- | ------- | ---------------- |
+| 1    | V14     | High             |
+| 2    | V17     | High             |
+| 3    | V12     | Medium           |
+| 4    | V10     | Medium           |
+| 5    | V16     | Medium           |
 
 Note: V1-V28 are PCA-transformed features from the original transaction data, so their original meanings are not interpretable.
 
@@ -322,14 +322,14 @@ The comprehensive evaluation dashboard summarizes all key metrics and visualizat
 
 ### 10.2 Model Performance Summary
 
-| Model | Accuracy | Recall | Recommendation |
-|-------|----------|--------|----------------|
-| Majority Class Baseline | 99.83% | 0.00% | Useless |
-| Amount Threshold | 94.70% | 8.16% | Inadequate |
-| Logistic Regression (No Resampling) | 99.92% | 69.39% | Moderate |
-| Logistic Regression (SMOTE) | 98.91% | 89.80% | Good |
-| Random Forest (No Resampling) | ~99.9% | ~76% | Good |
-| Random Forest (SMOTE) | ~99.9% | ~92% | **Recommended** |
+| Model                               | Accuracy | Recall | Recommendation  |
+| ----------------------------------- | -------- | ------ | --------------- |
+| Majority Class Baseline             | 99.83%   | 0.00%  | Useless         |
+| Amount Threshold                    | 94.70%   | 8.16%  | Inadequate      |
+| Logistic Regression (No Resampling) | 99.92%   | 69.39% | Moderate        |
+| Logistic Regression (SMOTE)         | 98.91%   | 89.80% | Good            |
+| Random Forest (No Resampling)       | ~99.9%   | ~76%   | Good            |
+| Random Forest (SMOTE)               | ~99.9%   | ~92%   | **Recommended** |
 
 ### 10.3 Deployment Recommendations
 
