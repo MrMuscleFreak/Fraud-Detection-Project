@@ -2,9 +2,8 @@ import subprocess
 import sys
 import os
 
-# Helper functions
 def run_command(cmd_list):
-    """Run a command in shell and exit if it fails"""
+    """Run a shell command, bail if it fails"""
     try:
         subprocess.check_call(cmd_list)
     except subprocess.CalledProcessError as e:

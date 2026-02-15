@@ -1,0 +1,2 @@
+total_transactions,total_frauds,fraud_percentage,imbalance_ratio,majority_baseline_accuracy,majority_baseline_recall,test_frauds_missed,estimated_cost
+284807,492,0.1727485630620034,577,0.9982795547909132,0.0,98,9800

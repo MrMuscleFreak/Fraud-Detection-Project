@@ -1,0 +1,12 @@
+Metric,RF Unbalanced,RF SMOTE
+Accuracy,0.9996,0.9985
+Precision,0.9405,0.5305
+Recall,0.8061,0.8878
+F1 Score,0.8681,0.6641
+AUPRC,0.8613,0.7857
+ROC AUC,0.9669,0.9806
+True Positives,79,87
+False Positives,5,77
+True Negatives,56859,56787
+False Negatives,19,11
+"Total Cost (FP=$10, FN=$100)","$1,950","$1,870"
